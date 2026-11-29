@@ -25,7 +25,7 @@ The Release build runs even when the tests fail (`!cancelled()`, as long as Rest
 ## A release goes one run at a time, and `repo.json` last
 
 - **One run at a time** (`concurrency: release`, `cancel-in-progress: false`), so two pushes can't both release a version or both commit `repo.json`. The run started by the release's own `repo.json` commit waits for it, then finds the version released and `repo.json` pointing at it, so does nothing.
-- **Whether to release comes from `release-plan`,** shared with the other FFXIV repos in `lavaskin/ffxiv-workflows`, before anything is built. The three outcomes (`release`, `repo-json` and `none`) are in [releasing.md](../releasing.md). `repo.json` points at a release when a `DownloadLinkInstall` holds `/releases/download/<tag>/`.
+- **Whether to release comes from `release-plan`,** shared with the other FFXIV repos in `lavaskin/workflows`, before anything is built. The three outcomes (`release`, `repo-json` and `none`) are in [releasing.md](../releasing.md). `repo.json` points at a release when a `DownloadLinkInstall` holds `/releases/download/<tag>/`.
 - **Finishing a release whose `repo.json` push failed** needs no build: the release's zip holds the manifest, and its body is the notes.
 - **`repo.json` is updated last,** after the release and its zip are up, so Dalamud never offers a version it can't download.
 - **The push to `main` uses a deploy key** (`ssh-key` on `actions/checkout`): why, and setting it up, are in [releasing.md](../releasing.md#the-deploy-key).
@@ -48,6 +48,6 @@ A dev plugin doesn't use `IconUrl`: Dalamud shows `images/icon.png` from beside 
 
 ## Link ticket links each pull request into `dev` to its ticket
 
-It calls the Link ticket workflow in `lavaskin/ffxiv-workflows` at `@main`, which links a pull request to its ticket in `lavaskin/ffxiv-hub` from the branch name (`feature/<n>-<desc>`). The triggers it needs (`synchronize` and `edited` as well as `opened` and `reopened`), and why, are in [that repo's README](https://github.com/lavaskin/ffxiv-workflows#link-ticket).
+It calls the Link ticket workflow in `lavaskin/workflows` at `@main`, which links a pull request to its ticket in `lavaskin/ffxiv-hub` from the branch name (`feature/<n>-<desc>`). The triggers it needs (`synchronize` and `edited` as well as `opened` and `reopened`), and why, are in [that repo's README](https://github.com/lavaskin/workflows#link-ticket).
 
 `.github/workflows/link-ticket.yml`.

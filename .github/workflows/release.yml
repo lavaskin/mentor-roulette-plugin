@@ -30,7 +30,7 @@ jobs:
 
       - name: Release plan
         id: release
-        uses: lavaskin/ffxiv-workflows/release-plan@main
+        uses: lavaskin/workflows/release-plan@main
         with:
           version: ${{ steps.version.outputs.version }}
           version-file: <Version> in MentorRouletteTracker.csproj

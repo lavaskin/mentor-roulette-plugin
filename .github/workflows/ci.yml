@@ -55,4 +55,4 @@ jobs:
 
       - name: Check comments
         if: ${{ !cancelled() }}
-        uses: lavaskin/ffxiv-workflows/check-comments@main
+        uses: lavaskin/workflows/check-comments@main

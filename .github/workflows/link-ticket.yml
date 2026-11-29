@@ -9,6 +9,8 @@ permissions: {}
 
 jobs:
   link:
-    uses: lavaskin/ffxiv-workflows/.github/workflows/link-ticket.yml@main
+    uses: lavaskin/workflows/.github/workflows/link-ticket.yml@main
+    with:
+      hub: ffxiv-hub
     secrets:
       token: ${{ secrets.TICKET_LINK_TOKEN }}
