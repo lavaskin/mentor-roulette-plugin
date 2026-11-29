@@ -61,11 +61,11 @@ After any change, build in Release and run the tests. **Never run `git clean -x`
 - **The plugin project's `packages.lock.json`** (Dalamud.NET.Sdk turns lock files on) must match its packages, or restore fails. Commit it when packages change.
 - **When Dalamud moves to a new API level,** the build breaks until the plugin moves to it (`Dalamud.NET.Sdk`'s version in the plugin's `.csproj`, plus whatever API changes it brings). Dalamud won't load a plugin built for an old API level anyway, so fix it by updating, not by pinning Dalamud.
 
-`.github/workflows/link-ticket.yml` links each pull request to its ticket from the branch name. It calls the Link ticket workflow in `lavaskin/ffxiv-workflows`, which every FFXIV repo shares, at `@main`: change it there, not here.
+`.github/workflows/link-ticket.yml` links each pull request to its ticket from the branch name. It calls the Link ticket workflow in `lavaskin/workflows`, which every FFXIV repo shares, at `@main`: change it there, not here.
 
 ## Releasing
 
-In `docs/releasing.md`. Releasing is merging: the Release workflow runs on every push to `main`, and releases `<Version>` (tagging it `vX.Y.Z` and updating `repo.json` on `main`) if it isn't released yet. Whether a version is tagged yet, and its notes from the changelog, come from `release-plan` in `lavaskin/ffxiv-workflows`, which every FFXIV repo's Release workflow shares. The rest is this repo's own: the build, and `.github/scripts/repo-json.sh`, which writes `repo.json` and can be run locally.
+In `docs/releasing.md`. Releasing is merging: the Release workflow runs on every push to `main`, and releases `<Version>` (tagging it `vX.Y.Z` and updating `repo.json` on `main`) if it isn't released yet. Whether a version is tagged yet, and its notes from the changelog, come from `release-plan` in `lavaskin/workflows`, which every FFXIV repo's Release workflow shares. The rest is this repo's own: the build, and `.github/scripts/repo-json.sh`, which writes `repo.json` and can be run locally.
 
 ## Changelog
 
