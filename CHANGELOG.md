@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Each row's retry and delete actions in the runs window are now icon buttons with tooltips.
+
+### Fixed
+
+- Long upload errors in the runs window no longer squeeze the duty name down to a few letters.
+
 ## [1.4.0] - 2026-11-27
 
 ### Added
