@@ -26,3 +26,7 @@ The workflow pushes `repo.json` with a deploy key, since `main`'s ruleset blocks
 2. **Settings → Deploy keys → Add deploy key:** paste `release_key.pub`, and tick **Allow write access**.
 3. **Settings → Secrets and variables → Actions → New repository secret:** `RELEASE_DEPLOY_KEY`, with all of `release_key` (the private key) as its value. Then delete both files.
 4. **Settings → Rules → Rulesets → main → Bypass list → Add bypass:** **Deploy keys**, set to Always allow.
+
+## Multi-plugin repository dispatch
+
+If the `DALAMUD_REPO_DISPATCH_TOKEN` repository secret is set (a Fine-Grained PAT with **Contents: Read and write** on `lavaskin/dalamud-plugins`), the Release workflow triggers a `plugin-released` dispatch right after updating `repo.json` so the combined plugin repository refreshes immediately. Without the secret, the step is skipped and `dalamud-plugins` picks up the release on its scheduled sync.
