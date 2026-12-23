@@ -4,6 +4,10 @@ A [Dalamud](https://github.com/goatcorp/Dalamud) plugin for FINAL FANTASY XIV th
 
 It only ever records the Mentor Roulette. Other roulettes, and duties you queue for yourself, are ignored.
 
+![Mentor Roulette Tracker runs window](docs/images/runs.png)
+
+![Mentor Roulette Tracker settings window](docs/images/settings.png)
+
 ## Installing
 
 Add the plugin's repository in Dalamud, install it, and connect it to your account with a token from the site. [The install guide](docs/installing.md) walks through each step.

@@ -29,4 +29,17 @@ To try it against a dev copy of the site, change the server address in `/mrt con
 
 During a Mentor Roulette run, from its pop to its upload, the plugin logs each step to Dalamud's log at the Information level, so it's there at the default level: the run starting and ending (and why), what started the clock, the job, the party's size, fights starting and ending, each death and raise (in your party and, in an alliance raid, the other parties) with the run's deaths so far, each wipe and where it was counted from, logging out and back in, and the upload. Party members are counts only: nothing names anyone, you included. Outside a run, each queue pop, each arrival and each upload of a run that was waiting is logged at the Debug level. When a run's recorded wrong, `/xllog` filtered to the plugin is the first place to look.
 
+## Previewing the UI without the game
+
+On Linux, `MentorRouletteTracker.UiPreview` renders the plugin's real `Windows/` source files headlessly to PNG screenshots using [`lavaskin/dalamud-ui-preview`](https://github.com/lavaskin/dalamud-ui-preview). It is intentionally left out of `MentorRouletteTracker.slnx` so regular builds, tests and CI do not require it.
+
+Clone `dalamud-ui-preview` beside this repository (or set `DALAMUD_UI_PREVIEW_DIR` / `-p:DalamudUiPreviewDir=...`), run its `./scripts/setup.sh` once, and run:
+
+```bash
+dotnet run --project MentorRouletteTracker.UiPreview -- --out /tmp/mrt-preview
+dotnet run --project MentorRouletteTracker.UiPreview -- --out /tmp/mrt-preview --scene promo-
+```
+
+A nonzero exit code means a scene threw or triggered an ImGui assertion (`manifest.json` lists details per scene). The README screenshots in `docs/images/` (`runs.png`, `settings.png`) come from the `promo-runs` and `promo-settings` scenes.
+
 Releasing is in [releasing.md](releasing.md).
