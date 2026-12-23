@@ -19,6 +19,12 @@ The plugin is in its own repository, not Dalamud's official one, so you add that
 
    If you already added the older address, `https://raw.githubusercontent.com/lavaskin/mentor-roulette-plugin/main/repo.json`, it still works and there's nothing to change: adding this one as well would list the plugin twice.
 
+   If you want all of the author's Dalamud plugins in one repository instead of only Mentor Roulette Tracker, add this address instead (again, avoid adding both or the plugin will show up twice):
+
+   ```
+   https://raw.githubusercontent.com/lavaskin/dalamud-plugins/main/repo.json
+   ```
+
 3. Type `/xlplugins`, search for **Mentor Roulette Tracker**, and install it.
 
 ## 2. Connect
