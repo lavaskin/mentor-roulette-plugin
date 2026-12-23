@@ -242,10 +242,22 @@ var runner = new SceneRunner()
 		notes: "Long duty names, failed upload reason, and upload warning banner")
 	.AddWindow(
 		"runs-narrow",
-		() => new RunsWindow(new Tracker(ConnectedConfig(), PromoRuns(), names), static () => { }),
-		new CaptureOptions { Width = 640, Height = 380 },
+		() => new RunsWindow(new Tracker(ConnectedConfig(), StressRuns(), names), static () => { }),
+		new CaptureOptions { Width = 640, Height = 360 },
 		group: "Runs",
-		notes: "Narrow 640x380 layout stress test")
+		notes: "Narrow 640x360 layout stress test with failed, pending, and uploaded runs")
+	.AddWindow(
+		"runs-disabled-actions",
+		() => new RunsWindow(
+			new Tracker(
+				DisconnectedConfig(),
+				StressRuns(),
+				names,
+				new PreviewUploader { IsUploading = true }),
+			static () => { }),
+		new CaptureOptions { Width = 860, Height = 420 },
+		group: "Runs",
+		notes: "Disabled icon action buttons while uploading")
 	.AddWindow(
 		"runs-empty",
 		() => new RunsWindow(new Tracker(DisconnectedConfig(), [], names), static () => { }),
@@ -276,7 +288,7 @@ var runner = new SceneRunner()
 			{
 				if (frame == 2)
 				{
-					input.MouseDown(848, 157);
+					input.MouseDown(827, 157);
 				}
 				else if (frame == 4)
 				{
@@ -286,6 +298,54 @@ var runner = new SceneRunner()
 		},
 		group: "Runs",
 		notes: "Delete run confirmation modal opened from row action")
+	.AddWindow(
+		"runs-status-tooltip",
+		() => new RunsWindow(
+			new Tracker(
+				ConnectedConfig(),
+				StressRuns(),
+				names,
+				new PreviewUploader { Problem = "The site couldn't be reached (timed out after 15s)." }),
+			static () => { }),
+		new CaptureOptions
+		{
+			Width = 860,
+			Height = 420,
+			Frames = 6,
+			OnFrame = static (frame, input) =>
+			{
+				if (frame >= 2)
+				{
+					input.MoveMouse(735, 178);
+				}
+			},
+		},
+		group: "Runs",
+		notes: "Full failure reason tooltip on hover over Status cell")
+	.AddWindow(
+		"runs-delete-hover",
+		() => new RunsWindow(
+			new Tracker(
+				ConnectedConfig(),
+				StressRuns(),
+				names,
+				new PreviewUploader { Problem = "The site couldn't be reached (timed out after 15s)." }),
+			static () => { }),
+		new CaptureOptions
+		{
+			Width = 860,
+			Height = 420,
+			Frames = 6,
+			OnFrame = static (frame, input) =>
+			{
+				if (frame >= 2)
+				{
+					input.MoveMouse(855, 178);
+				}
+			},
+		},
+		group: "Runs",
+		notes: "Delete icon button hover tint and tooltip")
 	.AddWindow(
 		"settings-disconnected",
 		() => new SettingsWindow(new Tracker(DisconnectedConfig(), [], names), static () => { }),
