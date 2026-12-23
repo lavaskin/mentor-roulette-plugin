@@ -1,6 +1,8 @@
 using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using MentorRouletteTracker.Core.Api;
 using MentorRouletteTracker.Core.Models;
@@ -8,11 +10,9 @@ using MentorRouletteTracker.Core.Text;
 
 namespace MentorRouletteTracker.Windows;
 
-/// <summary>
-/// The runs the plugin has recorded (<c>/mrt</c>), newest first
-/// </summary>
 public sealed class RunsWindow : Window
 {
+	private const float MinTableWidth = 820f;
 	private const string NumberingNote = "Runs are numbered in the order they reach the site. These will come after any "
 		+ "runs you've logged since, but keep the dates they were played.";
 
@@ -105,23 +105,25 @@ public sealed class RunsWindow : Window
 		}
 
 		const ImGuiTableFlags flags = ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.ScrollY
-			| ImGuiTableFlags.Resizable | ImGuiTableFlags.SizingFixedFit;
-		if (!ImGui.BeginTable("Runs", 10, flags))
+			| ImGuiTableFlags.ScrollX | ImGuiTableFlags.Resizable | ImGuiTableFlags.SizingFixedFit;
+		var scale = ImGuiHelpers.GlobalScale > 0f ? ImGuiHelpers.GlobalScale : 1f;
+		var innerWidth = MathF.Max(ImGui.GetContentRegionAvail().X, MinTableWidth * scale);
+		if (!ImGui.BeginTable("Runs", 10, flags, Vector2.Zero, innerWidth))
 		{
 			return;
 		}
 
 		ImGui.TableSetupScrollFreeze(0, 1);
 		ImGui.TableSetupColumn("Date");
-		ImGui.TableSetupColumn("Duty", ImGuiTableColumnFlags.WidthStretch);
+		ImGui.TableSetupColumn("Duty", ImGuiTableColumnFlags.WidthStretch, 2.0f);
 		ImGui.TableSetupColumn("Job");
 		ImGui.TableSetupColumn("Cleared");
 		ImGui.TableSetupColumn("Replacement");
 		ImGui.TableSetupColumn("Wipes");
 		ImGui.TableSetupColumn("Deaths");
 		ImGui.TableSetupColumn("Time");
-		ImGui.TableSetupColumn("Status");
-		ImGui.TableSetupColumn("##Actions");
+		ImGui.TableSetupColumn("Status", ImGuiTableColumnFlags.WidthStretch, 1.0f);
+		ImGui.TableSetupColumn("##Actions", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, ActionsColumnWidth());
 		ImGui.TableHeadersRow();
 
 		var clipper = ImGui.ImGuiListClipper();
@@ -143,49 +145,77 @@ public sealed class RunsWindow : Window
 	{
 		ImGui.PushID(run.Id.ToString());
 		ImGui.TableNextRow();
+		var hasActions = run.Status != RunStatus.Uploaded;
 
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(DateText.Format(run.DatePlayed));
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(_tracker.Names.Duty(run.GameContentId));
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(_tracker.Names.Job(run.GameClassJobId));
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(run.Cleared ? "Yes" : "No");
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(run.Replacement ? "Yes" : "No");
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(run.Wipes.ToString("N0"));
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		if (run.Deaths is { } deaths)
 		{
 			ImGui.TextUnformatted(deaths.ToString("N0"));
 		}
 
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		ImGui.TextUnformatted(Duration.Format(run.DurationSeconds));
 
-		ImGui.TableNextColumn();
+		NextColumn(hasActions);
 		DrawStatus(run);
 
 		ImGui.TableNextColumn();
 		if (run.Status == RunStatus.Failed)
 		{
-			if (Ui.Button("Retry", !_tracker.Uploader.IsUploading && _tracker.IsConnected))
+			if (Ui.IconButton(
+				"##Retry",
+				FontAwesomeIcon.Redo,
+				"Retry upload",
+				!_tracker.Uploader.IsUploading && _tracker.IsConnected))
 			{
 				_tracker.Retry(run.Id);
 			}
 
-			ImGui.SameLine();
+			ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
 		}
 
-		if (run.Status != RunStatus.Uploaded && Ui.Button("Delete", !_tracker.Uploader.IsUploading))
+		if (run.Status != RunStatus.Uploaded && Ui.IconButton(
+			"##Delete",
+			FontAwesomeIcon.Trash,
+			"Delete run",
+			!_tracker.Uploader.IsUploading,
+			Ui.DangerHoverColour,
+			Ui.DangerActiveColour))
 		{
 			_deleting = run;
 			_deleteRun.Open();
 		}
 
 		ImGui.PopID();
+	}
+
+	private static void NextColumn(bool alignText)
+	{
+		ImGui.TableNextColumn();
+		if (alignText)
+		{
+			ImGui.AlignTextToFramePadding();
+		}
+	}
+
+	private static float ActionsColumnWidth()
+	{
+		return Ui.IconButtonWidth(FontAwesomeIcon.Redo)
+			+ Ui.IconButtonWidth(FontAwesomeIcon.Trash)
+			+ ImGui.GetStyle().ItemInnerSpacing.X
+			+ 4f;
 	}
 
 	private void DrawStatus(Run run)
