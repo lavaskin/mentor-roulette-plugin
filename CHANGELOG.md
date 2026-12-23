@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-23
+
 ### Changed
 
 - Each row's retry and delete actions in the runs window are now icon buttons with tooltips.
@@ -86,7 +88,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A chat line when a run ends gives its number, duty and time, or why it wasn't logged (#2).
 - Runs that couldn't be uploaded are tried again, and ones that weren't can be deleted (#2).
 
-[Unreleased]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/lavaskin/mentor-roulette-plugin/compare/v1.2.0...v1.2.1
