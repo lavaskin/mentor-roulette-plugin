@@ -13,6 +13,7 @@ A Dalamud plugin (FINAL FANTASY XIV) that records each Mentor Roulette run and l
 | `MentorRouletteTracker` | The plugin, on `Dalamud.NET.Sdk` (Dalamud API 15). Only turns Dalamud's events into plain events for `Core`, and draws the windows. |
 | `MentorRouletteTracker.Core` | Everything that doesn't need the game. **No Dalamud, Lumina or FFXIVClientStructs references**, so it can be unit tested. Logic goes here whenever it can. |
 | `MentorRouletteTracker.Core.Tests` | xUnit tests for `Core` |
+| `MentorRouletteTracker.UiPreview` | Standalone headless UI preview runner on [`dalamud-ui-preview`](https://github.com/lavaskin/dalamud-ui-preview) (Linux only, excluded from `MentorRouletteTracker.slnx` so regular builds and CI don't require it). Compiles `Configuration.cs` and `Windows/**/*.cs` unmodified against in-memory fakes. |
 
 - **`Core`'s folders,** each its own namespace (`Core.Models`, and so on):
   - `Models`: plain records and enums (`Run`, `InProgressRun`, `RunOutcome`, `AcceptedPop`, `Party`, `RunNote`), and `Settings`, which the plugin's `Configuration` builds on. One type per file, with its enum beside it.
@@ -49,6 +50,7 @@ The same words as the site, for the same things:
 | --- | --- |
 | Build | `dotnet build` (`-c Release` for what releases ship) |
 | Tests | `dotnet test` |
+| UI preview (Linux) | `dotnet run --project MentorRouletteTracker.UiPreview -- --out /tmp/mrt-preview` |
 
 The build needs Dalamud's assemblies. `Dalamud.NET.Sdk` finds the ones XIVLauncher installs (`%AppData%\XIVLauncher\addon\Hooks\dev` on Windows, `~/.xlcore/dalamud/Hooks/dev` with XIVLauncher.Core on Linux), or set `DALAMUD_HOME` to use others. Trying a build in the game is in `docs/development.md`, and only the person testing it in the game can do that.
 
@@ -82,6 +84,7 @@ A change no player would notice (tech debt, dev builds, CI, the release process,
 ## Rules
 
 - **No code comments,** in the code, the `.csproj` files, the workflows or the scripts. A decision the code can't show goes in the ADR for its topic (`docs/adr/`), and a hack gets a ticket. A test for a bug that really happened says which in its name (`…_Regression_<WhatWentWrong>`). CI's comment check fails on a new comment: [ADR 0001](docs/adr/0001-no-code-comments.md) has how to run it locally, and the `delete-comment` skill (`.agents/skills/`) how to clear one.
+- **Visually verify UI changes with `MentorRouletteTracker.UiPreview`:** Whenever changing anything under `MentorRouletteTracker/Windows/`, render the relevant scenes with `MentorRouletteTracker.UiPreview` (exit code `0`, zero ImGui assertions), inspect the rendered PNGs (including narrow and stress scenes), and fix any layout issues before handing off. Update `docs/images/*.png` from the `promo-*` scenes whenever a visible change affects the README screenshots.
 - **The changelog is for players, never technical** (see Changelog): Dalamud's installer shows it to everyone who installs the plugin.
 - **Never change `<Version>`** in `MentorRouletteTracker.csproj`: it's bumped by hand when releasing (`docs/releasing.md`).
 - **Custom repository only.** The plugin is never submitted to Dalamud's official repository (DalamudPluginsD17), so its rules on review and AI use don't apply. Dalamud's plugin restrictions and its rules for talking to a backend server still do (<https://dalamud.dev/plugin-publishing/restrictions>, <https://dalamud.dev/plugin-development/technical-considerations>).
